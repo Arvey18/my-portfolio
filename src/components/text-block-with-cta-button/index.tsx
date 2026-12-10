@@ -2,8 +2,9 @@ import Button from '@/components/ui/button';
 import Mail from '@/assets/svg/mail.svg?react';
 import { TextBlockWithCTAButtonProps } from '@/types/text-block-with-cta-button';
 import { useNavigate } from 'react-router-dom';
-import { scrollToSection, openLink } from '@/lib/utils';
+import { runMenuAction } from '@/lib/utils';
 
+/** The large hero text block (pre-title, title, intro) with an optional call-to-action button. */
 const TextBlockWithCTAButton = ({
   preTitle,
   mainTitle,
@@ -13,14 +14,8 @@ const TextBlockWithCTAButton = ({
   const navigate = useNavigate();
 
   const buttonClick = () => {
-    if (button?.type === 'navigate') {
-      if (button?.link) {
-        navigate(button.link);
-      }
-    } else if (button?.type === 'scrollTo') {
-      scrollToSection(button?.link);
-    } else {
-      openLink({ link: button?.link, target: '_blank' });
+    if (button) {
+      runMenuAction(button, navigate);
     }
   };
 

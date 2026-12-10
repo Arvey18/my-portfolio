@@ -1,6 +1,7 @@
 import { cn } from '@/lib/utils';
 import { LogoProps } from '@/types/logo';
 
+/** The "<ArveyJ/>" text logo. */
 const Logo = ({ className }: LogoProps) => {
   return (
     <div className={cn('text-2xl font-medium', className)}>

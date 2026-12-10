@@ -5,6 +5,7 @@ import InstagramLogo from '@/assets/svg/instagram.svg?react';
 import LinkedInLogo from '@/assets/svg/linkedin.svg?react';
 import GithubLogo from '@/assets/svg/github.svg?react';
 
+// Social media buttons shown on the home page and in the footer.
 const socialMedias: SocialMedia[] = [
   {
     id: 'facebook-social-media',

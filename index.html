@@ -2,10 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, user-scalable=no"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
       content="Welcome to my new portfolio website! Explore a curated showcase of my work as a web developer, featuring my expertise in the latest frontend technologies such as React, Tailwind CSS, and ShadCN. Discover innovative projects that demonstrate my skills in creating responsive, user-friendly web applications."
@@ -43,6 +40,27 @@
 
     <!-- Title -->
     <title>ArveyJ - My Portfolio Website</title>
+
+    <!--
+      Apply the saved theme before the first paint, so dark-mode visitors don't
+      see a flash of the light theme while the app's JavaScript loads.
+      Reads the same "theme" key the Zustand theme store saves; App.tsx keeps
+      the class in sync after that.
+    -->
+    <script>
+      (function () {
+        var style = 'light';
+        try {
+          var saved = JSON.parse(localStorage.getItem('theme') || 'null');
+          if (saved && saved.state && saved.state.style === 'dark') {
+            style = 'dark';
+          }
+        } catch (e) {
+          // Storage unavailable or invalid: fall back to the light theme.
+        }
+        document.documentElement.className = style;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

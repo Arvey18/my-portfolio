@@ -9,6 +9,10 @@ type LinkProps = Text &
     className?: string;
   };
 
+/**
+ * Text with an icon, on the left or right (`variant`). With a `link` it becomes
+ * clickable and opens the URL in a new tab; without one it is plain text.
+ */
 const LinkWithIcon = ({
   className,
   text,

@@ -3,6 +3,7 @@ import { socialMedias } from '@/constants/social-media';
 import { motion } from 'motion/react';
 import Logo from '@/components/ui/logo';
 
+/** Site footer: logo, contact details and social media buttons. Fades in when scrolled into view. */
 const Footer = () => {
   return (
     <footer className="relative overflow-hidden bg-background px-4">

@@ -32,6 +32,10 @@ type CarouselContextProps = {
   canScrollNext: boolean;
 } & CarouselProps;
 
+// Carousel building blocks (from shadcn/ui, built on Embla Carousel).
+// Carousel holds the state; CarouselContent/CarouselItem are the slides;
+// CarouselPrevious/CarouselNext are the arrow buttons. Child components read
+// the carousel state through this context via `useCarousel()`.
 const CarouselContext = React.createContext<CarouselContextProps | null>(null);
 
 function useCarousel() {

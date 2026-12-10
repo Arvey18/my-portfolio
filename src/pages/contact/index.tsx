@@ -1,5 +1,3 @@
-'use client';
-
 // React and related libraries
 import { useState, useRef } from 'react';
 import { motion } from 'motion/react';
@@ -27,9 +25,8 @@ import useSettingsStore from '@/stores/settings';
 // Constants
 import links from '@/constants/links';
 
-// Custom components and assets
+// Custom components
 import BannerBlock from '@/components/banner-block';
-import { openLink } from '@/lib/utils';
 
 // Assets
 import Work from '@/assets/svg/work.svg?react';
@@ -48,6 +45,7 @@ const formSchema = z.object({
   message: z.string(),
 });
 
+// EmailJS sends the form straight from the browser; the keys come from .env.
 emailjs.init({ publicKey: import.meta.env.VITE_REACT_APP_EMAIL_JS_PUBLIC_KEY });
 
 /**
@@ -80,8 +78,9 @@ const Contact = () => {
     },
   });
 
+  // Runs only after Zod validation passes: gets an invisible reCAPTCHA token,
+  // then sends the message through EmailJS.
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    console.log(values, 'form values');
     setFormBehavior((prev) => ({ ...prev, submitting: true }));
     if (recaptchaRef.current !== null) {
       try {
@@ -192,31 +191,32 @@ const Contact = () => {
                   </FormItem>
                 )}
               />
-              <>
-                <ReCAPTCHA
-                  sitekey={
-                    import.meta.env.VITE_REACT_APP_GOOGLE_RECAPTCHA_SITE_KEY
-                  }
-                  ref={recaptchaRef}
-                  badge="bottomleft"
-                  size="invisible"
-                />
-              </>
+              <ReCAPTCHA
+                sitekey={
+                  import.meta.env.VITE_REACT_APP_GOOGLE_RECAPTCHA_SITE_KEY
+                }
+                ref={recaptchaRef}
+                badge="bottomleft"
+                size="invisible"
+              />
               <div className="flex w-full flex-row gap-4">
                 <div className="flex-1">
-                  <div
-                    onClick={() =>
-                      openLink({ link: links.resume, target: '_blank' })
-                    }
+                  {/* A real link so it works with the keyboard and screen readers. */}
+                  <a
+                    href={links.resume}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="relative mt-4 inline-flex h-auto w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md bg-white px-4 py-2 text-base font-medium text-primary ring-offset-background transition-colors hover:bg-primary/90 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 lg:py-2 lg:text-lg [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
                   >
                     <AttachmentClip /> Resume
-                  </div>
+                  </a>
                 </div>
                 <div className="flex-1">
+                  {/* Disabled while sending, so the message can't be sent twice. */}
                   <Button
                     type="submit"
-                    className={`mt-4 h-auto w-full py-2 text-base lg:py-2 lg:text-lg ${formBehavior.submitting ? 'cursor-default bg-gray-400 hover:bg-gray-400' : ''}`}
+                    disabled={formBehavior.submitting}
+                    className={`mt-4 h-auto w-full py-2 text-base lg:py-2 lg:text-lg ${formBehavior.submitting ? 'cursor-default bg-gray-400 hover:bg-gray-400 disabled:opacity-100' : ''}`}
                   >
                     {formBehavior.submitting ? (
                       <>
@@ -259,9 +259,8 @@ const Contact = () => {
             description="I'm always open to new opportunities and collaborations. If you'd like to work together or have any questions, feel free to reach out. I'd love to hear from you!"
             button={{
               label: 'Experiences',
-              link: 'http://localhost:3000/#experience',
-              type: 'link',
-              target: '_self',
+              link: '/#experience',
+              type: 'navigate',
             }}
             icon={<Work />}
           />

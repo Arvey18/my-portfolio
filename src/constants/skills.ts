@@ -1,16 +1,17 @@
 import { SkillData } from '@/types/skill';
-import HTMLLogo from '@/assets/images/html-logo.png';
-import CSSLogo from '@/assets/images/css-logo.png';
-import JavaScriptLogo from '@/assets/images/javascript-logo.png';
-import TypeScriptLogo from '@/assets/images/typescript-logo.png';
-import GitLogo from '@/assets/images/git-logo.png';
-import FigmaLogo from '@/assets/images/figma-logo.png';
-import TailwindLogo from '@/assets/images/tailwind-logo.png';
+import HTMLLogo from '@/assets/images/html-logo.webp';
+import CSSLogo from '@/assets/images/css-logo.webp';
+import JavaScriptLogo from '@/assets/images/javascript-logo.webp';
+import TypeScriptLogo from '@/assets/images/typescript-logo.webp';
+import GitLogo from '@/assets/images/git-logo.webp';
+import FigmaLogo from '@/assets/images/figma-logo.webp';
+import TailwindLogo from '@/assets/images/tailwind-logo.webp';
 import ReactLogo from '@/assets/images/react-logo.png';
-import NextJSlogo from '@/assets/images/nextjs-logo.png';
-import ViteLogo from '@/assets/images/vite-logo.png';
-import NPMLogo from '@/assets/images/npm-logo.png';
+import NextJSlogo from '@/assets/images/nextjs-logo.webp';
+import ViteLogo from '@/assets/images/vite-logo.webp';
+import NPMLogo from '@/assets/images/npm-logo.webp';
 
+// Skills shown in the Skills section, in display order.
 const skillsData: SkillData[] = [
   {
     id: 'html',
@@ -97,7 +98,7 @@ const skillsData: SkillData[] = [
     text: 'NPM',
     image: {
       url: NPMLogo,
-      alt: 'vite-logo',
+      alt: 'npm-logo',
     },
   },
 ];

@@ -1,8 +1,7 @@
-import { useState, useEffect } from 'react';
-import { Suspense, lazy } from 'react';
+import { useState, useEffect, Suspense, lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import CircleUpArrow from '@/assets/svg/circle-up-arrow.svg?react';
-import PageLoaderGIF from '@/assets/images/page-loader.gif';
+import PageLoaderImage from '@/assets/images/page-loader.webp';
 import { scrollToTop } from '@/lib/utils';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -15,6 +14,7 @@ const Home = lazy(() => import('@/pages/home'));
 const Contact = lazy(() => import('@/pages/contact'));
 const NoMatch = lazy(() => import('@/pages/no-match'));
 
+/** Full-screen loading screen shown while a layout or page chunk is downloading. */
 const PageLoader = () => {
   return (
     <div className="relative flex h-svh flex-col items-center justify-center overflow-hidden bg-background">
@@ -35,7 +35,7 @@ const PageLoader = () => {
       </div>
 
       <div>
-        <img src={PageLoaderGIF} alt="page-laoder" />
+        <img src={PageLoaderImage} alt="Loading" />
       </div>
       <div className="text-xl font-medium text-muted-foreground">
         Building...
@@ -44,23 +44,20 @@ const PageLoader = () => {
   );
 };
 
+/** A floating button that appears after scrolling down one screen and scrolls back to the top. */
 const BackToTopButton = () => {
-  // State to manage button visibility
   const [isVisible, setIsVisible] = useState(false);
 
-  // Handle scroll events to show/hide the button
-  const handleScroll = () => {
-    // Show button when scrolled more than 100% of the viewport height (1svh)
-    if (window.scrollY > window.innerHeight) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-  };
-
-  // Use effect to add/remove scroll event listener
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll);
+    // Show the button once the page is scrolled past one viewport height.
+    // React skips re-rendering when the value hasn't changed.
+    const handleScroll = () => {
+      setIsVisible(window.scrollY > window.innerHeight);
+    };
+
+    // Check right away too, in case the page loads already scrolled down.
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
@@ -83,6 +80,10 @@ const BackToTopButton = () => {
   );
 };
 
+/**
+ * All app routes. Layouts and pages are lazy-loaded, so each one downloads
+ * only when it is first visited.
+ */
 const MainRoute = () => {
   return (
     <div data-testid="main-route-config">

@@ -1,5 +1,10 @@
 import { SectionHeadlineProps } from '@/types/section-headline';
 
+/**
+ * Section heading: a small label (preTitle), a large title (mainTitle) and
+ * optional body text. `variant` sets the alignment on medium screens and up;
+ * on mobile it is always centered.
+ */
 const SectionHeadline = ({
   variant = 'center',
   preTitle,

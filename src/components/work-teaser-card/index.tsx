@@ -19,6 +19,10 @@ import LinkIcon from '@/assets/svg/link.svg?react';
 import ChevronRightDouble from '@/assets/svg/chevron-right-double.svg?react';
 import { Separator } from '@/components/ui/separator';
 
+/**
+ * Preview card for a portfolio project. Uses placeholder content for now;
+ * the Work section that shows it is commented out on the home page.
+ */
 const WorkTeaserCard = () => {
   return (
     <Card className="overflow-hidden rounded-xl">

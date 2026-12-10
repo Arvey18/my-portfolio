@@ -1,5 +1,7 @@
 import { WorkExperience } from '@/types/work-experience';
 
+// Jobs shown in the Experience section, newest first. The first entry is
+// expanded by default.
 const workExperience: WorkExperience[] = [
   {
     id: 'user-experience-researchers',

@@ -1,4 +1,4 @@
-import { useEffect, useState, memo } from 'react';
+import { useState, memo } from 'react';
 import useThemeStore from '@/stores/theme';
 import { Switch } from '@/components/ui/switch';
 import Sun from '@/assets/svg/sun.svg?react';
@@ -10,23 +10,25 @@ import { Separator } from '@/components/ui/separator';
 import Logo from '@/components/ui/logo';
 import NavigationBarMenus from './navigation-bar-menus';
 
+/**
+ * Mobile navigation: a fixed top bar with the theme switch and a hamburger
+ * button that opens a slide-in menu.
+ */
 const NavigationMobile = memo(() => {
   const changeTheme = useThemeStore((state) => state.changeTheme);
-  const themeStyle = useThemeStore((state) => state.style);
   const [showNavigationMenu, setShowNavigationMenu] = useState(false);
 
-  // Initialize defaultChecked only once
-  const [defaultChecked] = useState(themeStyle === 'dark');
+  // Read the theme once for the switch's starting position (no re-render on toggle).
+  const [defaultChecked] = useState(
+    () => useThemeStore.getState().style === 'dark'
+  );
 
   const changeThemeMode = (value: boolean) => {
-    const theme = value ? 'dark' : 'light';
-    changeTheme(theme);
+    changeTheme(value ? 'dark' : 'light');
   };
 
-  useEffect(() => {
-    document.documentElement.className = '';
-    document.documentElement.classList.add(themeStyle);
-  }, [themeStyle]);
+  const toggleMenu = () => setShowNavigationMenu((prev) => !prev);
+  const closeMenu = () => setShowNavigationMenu(false);
 
   return (
     <>
@@ -51,7 +53,7 @@ const NavigationMobile = memo(() => {
             <Separator orientation="vertical" className="h-[20px]" />
           </div>
           <div className="hover:text-primary">
-            <Hamburger onClick={() => setShowNavigationMenu((prev) => !prev)} />
+            <Hamburger onClick={toggleMenu} />
           </div>
         </div>
       </motion.nav>
@@ -84,12 +86,10 @@ const NavigationMobile = memo(() => {
               className="fixed right-0 top-0 h-full w-full max-w-[320px] bg-background px-4"
             >
               <div className="absolute left-4 top-4 dark:text-white">
-                <Close onClick={() => setShowNavigationMenu((prev) => !prev)} />
+                <Close onClick={closeMenu} />
               </div>
               <div className="mt-20">
-                <NavigationBarMenus
-                  callback={() => setShowNavigationMenu((prev) => !prev)}
-                />
+                <NavigationBarMenus callback={closeMenu} />
               </div>
             </motion.div>
           </motion.div>
