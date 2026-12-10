@@ -3,15 +3,18 @@ import { initReactI18next } from 'react-i18next';
 import Backend from 'i18next-http-backend';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
-const appEnvironment = import.meta.env.VITE_ENVIRONMENT;
+// Same variable vite.config.ts reads. (This used to read VITE_ENVIRONMENT,
+// which no longer exists, so debug logging was on in production too.)
+const appEnvironment = import.meta.env.VITE_REACT_APP_ENVIRONMENT;
 
+// Translations are loaded at runtime from /public/locales/<language>.json.
 i18next
   .use(initReactI18next)
   .use(LanguageDetector)
   .use(Backend)
   .init({
     fallbackLng: 'en',
-    debug: appEnvironment !== 'PRODUCTION' ? true : false,
+    debug: appEnvironment !== 'PRODUCTION',
     interpolation: {
       escapeValue: false,
     },

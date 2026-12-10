@@ -11,6 +11,7 @@ interface WorkDetailsProps {
   children?: ReactNode;
 }
 
+/** Details of one job inside the Experience accordion: location, company link, work type, description and tech tags. */
 const WorkDetails = ({ data, children }: WorkDetailsProps) => {
   return (
     <div className="w-full">

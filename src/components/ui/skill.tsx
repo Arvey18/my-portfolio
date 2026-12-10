@@ -1,5 +1,6 @@
 import { SkillProps } from '@/types/skill';
 
+/** One skill in the Skills section: a logo image with its name below. */
 const Skill = ({ text, image }: SkillProps) => {
   return (
     <div className="relative flex flex-col justify-center text-center text-base text-muted-foreground lg:text-lg">

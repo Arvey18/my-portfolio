@@ -1,6 +1,7 @@
 import Button from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 
+/** 404 page shown for any URL that does not match a route. */
 const NoMatch = () => {
   const navigate = useNavigate();
   return (

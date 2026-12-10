@@ -2,6 +2,8 @@ import * as React from 'react';
 
 import { cn } from '@/lib/utils';
 
+// Card building blocks (from shadcn/ui): Card is the container; Header, Title,
+// Description, Content and Footer are its sections.
 const Card = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>

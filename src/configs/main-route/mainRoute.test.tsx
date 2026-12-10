@@ -15,6 +15,8 @@ vi.mock('@/pages/no-match', () => ({
   default: () => <div>Page not Found!</div>,
 }));
 
+// Pages are mocked so these tests only check that each URL renders the right
+// page; the real layouts (navigation, footer) still render around them.
 describe('Main Route', () => {
   it('renders the Home page at the root route', async () => {
     await act(async () => {
@@ -24,9 +26,11 @@ describe('Main Route', () => {
         </MemoryRouter>
       );
     });
+
+    expect(await screen.findByText(/Home Page/)).toBeInTheDocument();
   });
 
-  it('renders the Contact page at the root route', async () => {
+  it('renders the Contact page at the /contact route', async () => {
     await act(async () => {
       render(
         <MemoryRouter initialEntries={['/contact']}>
@@ -34,6 +38,8 @@ describe('Main Route', () => {
         </MemoryRouter>
       );
     });
+
+    expect(await screen.findByText(/Contact Page/)).toBeInTheDocument();
   });
 
   it('renders the NoMatch page for an unknown route', async () => {

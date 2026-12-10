@@ -1,8 +1,9 @@
 import Button from '@/components/ui/button';
 import { BannerBlockProps } from '@/types/banner-block';
 import { useNavigate } from 'react-router-dom';
-import { scrollToSection, openLink } from '@/lib/utils';
+import { runMenuAction } from '@/lib/utils';
 
+/** A highlighted call-to-action banner: title, description and one button. */
 const BannerBlock = ({
   title,
   description,
@@ -11,17 +12,7 @@ const BannerBlock = ({
 }: BannerBlockProps) => {
   const navigate = useNavigate();
 
-  const buttonClick = () => {
-    if (button?.type === 'navigate') {
-      if (button?.link) {
-        navigate(button.link);
-      }
-    } else if (button?.type === 'scrollTo') {
-      scrollToSection(button?.link);
-    } else {
-      openLink({ link: button?.link, target: button.target });
-    }
-  };
+  const buttonClick = () => runMenuAction(button, navigate);
 
   return (
     <div className="relative flex w-full flex-col items-center overflow-hidden rounded-3xl bg-primaryColor px-8 py-12 md:flex-row md:gap-8 lg:px-12 lg:py-16">

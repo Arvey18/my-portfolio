@@ -4,8 +4,8 @@ import { Outlet } from 'react-router-dom';
 import SubPageNavigationBar from '@/components/sub-page-navigation-bar';
 import Footer from '@/components/footer';
 
+/** Layout for sub-pages such as /contact: breadcrumb navigation, the page, then the footer. */
 const SubPageLayout = () => {
-  console.log('Main Layout');
   return (
     <>
       <SubPageNavigationBar />

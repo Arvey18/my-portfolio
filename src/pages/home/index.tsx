@@ -1,5 +1,5 @@
 // React and State Management
-import { useEffect } from 'react'; // use state need for workcarousel return later
+import { useEffect } from 'react'; // add useState back when the work carousel returns
 import { useLocation } from 'react-router-dom';
 import useSettingsStore from '@/stores/settings';
 
@@ -30,8 +30,8 @@ import { skillsData } from '@/constants/skills';
 import { socialMedias } from '@/constants/social-media';
 
 // Assets
-import GraphicsWebDevelopment2 from '@/assets/images/graphics-web-development-2.png';
-import GraphicsWebDevelopment from '@/assets/images/graphics-web-development.png';
+import GraphicsWebDevelopment2 from '@/assets/images/graphics-web-development-2.webp';
+import GraphicsWebDevelopment from '@/assets/images/graphics-web-development.webp';
 import MinusIcon from '@/assets/svg/minus.svg?react';
 import PlusIcon from '@/assets/svg/plus.svg?react';
 import Mail from '@/assets/svg/mail.svg?react';
@@ -138,11 +138,12 @@ const Home = () => {
 
   useEffect(() => {
     if (hash) {
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         scrollToSection(hash);
       }, 1000);
+      return () => clearTimeout(timer);
     }
-  }, []);
+  }, [hash]);
 
   return (
     <>
@@ -177,7 +178,7 @@ const Home = () => {
               mainTitle="Arvey Jimenez"
               button={{
                 label: 'Contact me',
-                link: 'contact',
+                link: '/contact',
                 type: 'navigate',
               }}
             >
@@ -209,11 +210,11 @@ const Home = () => {
           <span className="absolute left-[-50px] top-[-50px] inline-block h-[100px] w-[100px] rounded-full border-2 border-solid border-muted-foreground opacity-10" />
           <span className="absolute left-[-100px] top-[-100px] inline-block h-[200px] w-[200px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-150px] md:top-[-150px] md:h-[300px] md:w-[300px]" />
           <span className="absolute left-[-150px] top-[-150px] inline-block h-[300px] w-[300px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-250px] md:top-[-250px] md:h-[500px] md:w-[500px]" />
-          <span className="w:[400px] absolute left-[-200px] top-[-200px] inline-block h-[400px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-350px] md:top-[-350px] md:h-[700px] md:w-[700px]" />
+          <span className="absolute left-[-200px] top-[-200px] inline-block h-[400px] w-[400px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-350px] md:top-[-350px] md:h-[700px] md:w-[700px]" />
           <span className="absolute left-[-450px] top-[-450px] hidden h-[900px] w-[900px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:min-[992px]:inline-block" />
         </div>
         <div className="relative z-10 mx-auto grid w-full max-w-full grid-cols-12 py-20 xl:max-w-screen-xl 2xl:max-w-screen-2xl">
-          <div className="md:order-0 order-1 col-span-12 mt-12 flex items-start justify-center md:col-span-4 md:mt-0">
+          <div className="order-1 col-span-12 mt-12 flex items-start justify-center md:order-none md:col-span-4 md:mt-0">
             <div className="relative flex flex-col">
               <div>
                 <motion.img
@@ -265,7 +266,7 @@ const Home = () => {
                 : { opacity: 1, left: '0rem' }
             }
             viewport={{ once: true, amount: isMobile ? 0 : 0.5 }}
-            className="order-0 relative col-span-12 flex items-center md:order-1 md:col-span-8"
+            className="relative order-none col-span-12 flex items-center md:order-1 md:col-span-8"
           >
             <SectionHeadline
               key="about-me-section-headline"
@@ -301,7 +302,7 @@ const Home = () => {
           <span className="absolute left-[-50px] top-[-50px] inline-block h-[100px] w-[100px] rounded-full border-2 border-solid border-muted-foreground opacity-10" />
           <span className="absolute left-[-100px] top-[-100px] inline-block h-[200px] w-[200px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-150px] md:top-[-150px] md:h-[300px] md:w-[300px]" />
           <span className="absolute left-[-150px] top-[-150px] inline-block h-[300px] w-[300px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-250px] md:top-[-250px] md:h-[500px] md:w-[500px]" />
-          <span className="w:[400px] absolute left-[-200px] top-[-200px] hidden h-[400px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-350px] md:top-[-350px] md:h-[700px] md:w-[700px] md:min-[992px]:inline-block" />
+          <span className="absolute left-[-200px] top-[-200px] hidden h-[400px] w-[400px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-350px] md:top-[-350px] md:h-[700px] md:w-[700px] md:min-[992px]:inline-block" />
           <span className="absolute left-[-450px] top-[-450px] hidden h-[900px] w-[900px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:min-[992px]:inline-block" />
         </div>
         <div className="relative z-10 mx-auto w-full max-w-full py-20 xl:max-w-screen-xl 2xl:max-w-screen-2xl">
@@ -347,7 +348,7 @@ const Home = () => {
           <span className="absolute left-[-50px] top-[-50px] inline-block h-[100px] w-[100px] rounded-full border-2 border-solid border-muted-foreground opacity-10" />
           <span className="absolute left-[-100px] top-[-100px] inline-block h-[200px] w-[200px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-150px] md:top-[-150px] md:h-[300px] md:w-[300px]" />
           <span className="absolute left-[-150px] top-[-150px] inline-block h-[300px] w-[300px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-250px] md:top-[-250px] md:h-[500px] md:w-[500px]" />
-          <span className="w:[400px] absolute left-[-200px] top-[-200px] hidden h-[400px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-350px] md:top-[-350px] md:h-[700px] md:w-[700px] md:min-[992px]:inline-block" />
+          <span className="w-[400px] absolute left-[-200px] top-[-200px] hidden h-[400px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-350px] md:top-[-350px] md:h-[700px] md:w-[700px] md:min-[992px]:inline-block" />
           <span className="absolute left-[-450px] top-[-450px] hidden h-[900px] w-[900px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:min-[992px]:inline-block" />
         </div>
         <div className="relative z-10 mx-auto w-full max-w-full py-20 xl:max-w-screen-xl 2xl:max-w-screen-2xl">
@@ -400,7 +401,7 @@ const Home = () => {
           <span className="absolute left-[-50px] top-[-50px] inline-block h-[100px] w-[100px] rounded-full border-2 border-solid border-muted-foreground opacity-10" />
           <span className="absolute left-[-100px] top-[-100px] inline-block h-[200px] w-[200px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-150px] md:top-[-150px] md:h-[300px] md:w-[300px]" />
           <span className="absolute left-[-150px] top-[-150px] inline-block h-[300px] w-[300px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-250px] md:top-[-250px] md:h-[500px] md:w-[500px]" />
-          <span className="w:[400px] absolute left-[-200px] top-[-200px] hidden h-[400px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-350px] md:top-[-350px] md:h-[700px] md:w-[700px] md:min-[992px]:inline-block" />
+          <span className="absolute left-[-200px] top-[-200px] hidden h-[400px] w-[400px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:left-[-350px] md:top-[-350px] md:h-[700px] md:w-[700px] md:min-[992px]:inline-block" />
           <span className="absolute left-[-450px] top-[-450px] hidden h-[900px] w-[900px] rounded-full border-2 border-solid border-muted-foreground opacity-10 md:min-[992px]:inline-block" />
         </div>
         <div className="relative z-10 mx-auto w-full max-w-full py-20 xl:max-w-screen-xl 2xl:max-w-screen-2xl">
@@ -482,7 +483,7 @@ const Home = () => {
             description="I'm always open to new opportunities and collaborations. If you'd like to work together or have any questions, feel free to reach out. I'd love to hear from you!"
             button={{
               label: 'Contact Me',
-              link: 'contact',
+              link: '/contact',
               type: 'navigate',
             }}
             icon={<Mail />}

@@ -1,43 +1,43 @@
-import { useEffect, useState, memo } from 'react';
+import { useCallback, useEffect, useState, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MainNavbarMenu, Menus } from '@/constants/menus';
-import { scrollToSection, openLink } from '@/lib/utils';
+import { runMenuAction } from '@/lib/utils';
 import { Menu } from '@/types/menu';
 import useSettingsStore from '@/stores/settings';
 import { Callback } from '@/types/global-type';
 import { useNavigate } from 'react-router-dom';
 
+/**
+ * The list of main menu items. Highlights the section currently in view while
+ * scrolling. `callback` runs after a menu item is clicked (the mobile menu
+ * uses it to close itself).
+ */
 const NavigationBarMenus = memo(({ callback }: Callback) => {
   const { t } = useTranslation();
   const [activeSection, setActiveSection] = useState('home');
   const isMobile = useSettingsStore((state) => state.isMobile);
   const navigate = useNavigate();
 
-  const clickMenu = (menu: Menu) => {
-    if (menu?.type === 'navigate') {
-      if (menu?.link) {
-        navigate(menu.link);
-      }
-    } else if (menu?.type === 'scrollTo') {
-      scrollToSection(menu?.link);
-    } else {
-      openLink({ link: menu?.link, target: menu.target });
-    }
-  };
+  const clickMenu = (menu: Menu) => runMenuAction(menu, navigate);
 
-  const onScroll = () => {
-    const sections = [...Menus];
+  // Works out which section is in view and marks its menu item as active.
+  // `isMobile` only changes when the layout switches, and that remounts this
+  // component anyway, so the listener below is effectively added once.
+  const onScroll = useCallback(() => {
     let currentSection = '';
 
     const mainNav = document.getElementById(
       isMobile ? 'main-navigation-bar-mobile' : 'main-navigation-bar'
-    ) as HTMLElement;
+    );
+    if (!mainNav) {
+      return;
+    }
     const mainNavBoundingClient = mainNav.getBoundingClientRect();
     const headerHeight = isMobile
       ? mainNavBoundingClient.height * 2
       : mainNavBoundingClient.height + mainNavBoundingClient.top * 2;
 
-    sections.forEach((section) => {
+    Menus.forEach((section) => {
       const element = document.getElementById(section);
       if (element) {
         const offsetTop = element.offsetTop - headerHeight;
@@ -49,6 +49,7 @@ const NavigationBarMenus = memo(({ callback }: Callback) => {
       }
     });
 
+    // At the very bottom of the page, the last section counts as active.
     if (
       window.innerHeight + window.scrollY >=
       document.documentElement.scrollHeight
@@ -57,15 +58,15 @@ const NavigationBarMenus = memo(({ callback }: Callback) => {
     }
 
     setActiveSection(currentSection);
-  };
+  }, [isMobile]);
 
   useEffect(() => {
     onScroll();
-    window.addEventListener('scroll', onScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
     };
-  }, []);
+  }, [onScroll]);
 
   return (
     <div className="flex flex-1 flex-col gap-6 md:flex-row md:items-center md:justify-center md:px-4">

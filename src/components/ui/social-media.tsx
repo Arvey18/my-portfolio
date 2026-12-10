@@ -2,6 +2,7 @@ import { SocialMedia } from '@/types/social-media';
 import Button from '@/components/ui/button';
 import { openLink } from '@/lib/utils';
 
+/** Round icon button that opens a social media profile. */
 const SocialMediaButton = ({ icon, link }: SocialMedia) => {
   return (
     <Button

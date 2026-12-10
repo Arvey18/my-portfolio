@@ -6,33 +6,34 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { useLocation } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { useState } from 'react';
 import useThemeStore from '@/stores/theme';
 import { Switch } from '@/components/ui/switch';
 import Sun from '@/assets/svg/sun.svg?react';
 import Moon from '@/assets/svg/moon.svg?react';
 import { motion } from 'motion/react';
 
+/**
+ * Navigation bar for sub-pages (such as /contact): a breadcrumb back to Home
+ * plus the theme switch. The <html> theme class is applied in `App`.
+ */
 const SubPageNavigationBar = () => {
   const location = useLocation();
   const changeTheme = useThemeStore((state) => state.changeTheme);
-  const themeStyle = useThemeStore((state) => state.style);
 
-  // Initialize defaultChecked only once
-  const [defaultChecked] = useState(themeStyle === 'dark');
+  // Read the theme once for the switch's starting position (no re-render on toggle).
+  const [defaultChecked] = useState(
+    () => useThemeStore.getState().style === 'dark'
+  );
 
   const changeThemeMode = (value: boolean) => {
-    const theme = value ? 'dark' : 'light';
-    changeTheme(theme);
+    changeTheme(value ? 'dark' : 'light');
   };
 
-  useEffect(() => {
-    document.documentElement.className = '';
-    document.documentElement.classList.add(themeStyle);
-  }, [themeStyle]);
+  // The last part of the path, e.g. "/contact" -> "contact".
+  const currentPage = location.pathname.split('/').filter(Boolean).pop() ?? '';
 
-  console.log('location: ', location);
   return (
     <motion.nav
       initial={{ top: '-100%', opacity: 0 }}
@@ -44,14 +45,15 @@ const SubPageNavigationBar = () => {
           <Breadcrumb>
             <BreadcrumbList className="text-lg">
               <BreadcrumbItem>
-                <BreadcrumbLink className="hover:text-primary" href="/">
-                  Home
+                {/* Router link: goes Home without reloading the whole site. */}
+                <BreadcrumbLink asChild className="hover:text-primary">
+                  <Link to="/">Home</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbPage className="font-medium capitalize">
-                  {location.pathname.split('/')}
+                  {currentPage}
                 </BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>

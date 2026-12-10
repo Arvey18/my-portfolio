@@ -3,14 +3,20 @@ import * as SwitchPrimitives from '@radix-ui/react-switch';
 import { cn } from '@/lib/utils';
 import { ReactNode } from 'react';
 
-interface SwitchProps
-  extends React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Root> {
+interface SwitchProps extends React.ComponentPropsWithoutRef<
+  typeof SwitchPrimitives.Root
+> {
   onValueChanged?: (value: boolean) => void;
   primaryIcon?: ReactNode;
   secondaryIcon?: ReactNode;
   defaultChecked?: boolean;
 }
 
+/**
+ * Toggle switch (based on shadcn/ui and Radix) that can show an icon inside
+ * its thumb: `primaryIcon` when off, `secondaryIcon` when on. Used as the
+ * light/dark theme switch. `onValueChanged` runs with the new checked state.
+ */
 const Switch = React.forwardRef<
   React.ElementRef<typeof SwitchPrimitives.Root>,
   SwitchProps
@@ -26,22 +32,15 @@ const Switch = React.forwardRef<
     },
     ref
   ) => {
-    const [isChecked, setIsChecked] = React.useState(false);
+    // Tracks the checked state only to pick which icon to show. Starting from
+    // `defaultChecked` avoids showing the wrong icon for one frame on load.
+    const [isChecked, setIsChecked] = React.useState(Boolean(defaultChecked));
 
     const handleChange = (checked: boolean) => {
       setIsChecked(checked);
-      if (onValueChanged) {
-        onValueChanged(checked);
-      }
+      onValueChanged?.(checked);
     };
 
-    React.useEffect(() => {
-      if (defaultChecked) {
-        setIsChecked(defaultChecked);
-      }
-    }, [defaultChecked]);
-
-    console.log('render switch');
     return (
       <SwitchPrimitives.Root
         className={cn(
